@@ -15,6 +15,14 @@
 -- Bentcoin, Executioner Morg, Overlord Kilgar, Admiral Lamora), the step names the subzone and
 -- says so instead of drawing an arrow that could be wrong.
 --
+-- 1.0.1 (2026-11-23): the mobs of Show Them How It's Done are "Farholde Scout" and "Farholde
+-- Priest" in QuestieDB 1.1.4 and in Wowhead's Forever database (1.0.5 called them "Scout Trainee"
+-- and "Priest Initiate"). RestedXP targets by the exact name, so the step's .mob lines follow.
+-- Their camps did not move. QuestieDB 1.1.4 also has spawns now for thirteen mobs whose steps
+-- say no database has them (Snargl, Glade Viper, both Wildplains lions, Ombassa, Klunk, Old
+-- Rot-Chum, Ghostmaw, Admiral Lamora, Overlord Kilgar, Executioner Morg, both Cinderscale
+-- dragonkin). Those steps still name the subzone; arrows for them are not drawn yet.
+--
 -- Format: RestedXP guide syntax (RXPGuides, https://github.com/RestedXP/RXPGuides). The zone has
 -- no name in RestedXP's map table, so every waypoint uses the map ID (".goto 2548,x,y"), the way
 -- RestedXP's own Skyborne guide does for Zephras Isle (2521). Rog'mar is not in RestedXP's
@@ -23,7 +31,7 @@
 
 ForeverZoneGuides = ForeverZoneGuides or {}
 local FZG = ForeverZoneGuides
-FZG.VERSION = "1.0.0"
+FZG.VERSION = "1.0.1"
 
 local TALK = "|Tinterface/worldmap/chatbubble_64grey.blp:20|t"
 
@@ -33,7 +41,7 @@ FZG.GUIDES.riverglades1 = [[
 #forever
 << Horde
 #name 36-40 Riverglades
-#version 1
+#version 2
 #group Forever Zone Guides
 #next 40-44 Riverglades
 
@@ -129,11 +137,11 @@ step
     .mob Low Plains Buzzard
 step
     .goto 2548,52.0,69.6
-    >>Cross the river south-west. Kill |cRXP_ENEMY_Farholde Scout Trainees|r here and |cRXP_ENEMY_Farholde Priest Initiates|r a little west (around 46,66). |cRXP_WARN_Stay out of Farholde Keep (66,82): its guards are level 55|r
+    >>Cross the river south-west. Kill |cRXP_ENEMY_Farholde Scouts|r here and |cRXP_ENEMY_Farholde Priests|r a little west (around 46,66). |cRXP_WARN_Stay out of Farholde Keep (66,82): its guards are level 55|r
     .complete 94483,1 --Farholde Priest (8)
-    .mob Farholde Priest Initiate
+    .mob Farholde Priest
     .complete 94483,2 --Farholde Scout (12)
-    .mob Farholde Scout Trainee
+    .mob Farholde Scout
 step
     .goto 2548,45.4,79.0
     >>Kill |cRXP_ENEMY_Meadowsbrook Farmhands|r on the Meadowsbrook farm. |cRXP_WARN_Level 45 Alliance cavalry patrols east of the farm (58-61,75-80)|r

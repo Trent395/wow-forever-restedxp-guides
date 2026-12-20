@@ -18,6 +18,31 @@
 -- Sentry Point to Shady Rest, keep to ground Questie puts no mobs on (the Dustwallow one passes
 -- the Theramore camp and Mudcrush Durtfeet). Theramore's gate, Sentry Point and the Barrens
 -- signpost by the burnt tower are where Questie puts their guards and the signpost.
+--
+-- 1.1.1 (2026-11-23): QuestieDB 1.1.4 puts Dungar Longdrink at 71.29, 72.23, about 7 yards from
+-- the 70.95, 72.51 of its 1.0.5. RestedXP's own Forever guides send you to the same new spot
+-- (world 484.2, -8832.5), so his arrow follows. The chain's objects and the other eleven flight
+-- and zeppelin masters are where they were. 1.1.4 also lists fewer objects that start and end
+-- the first quests; the steps already had you click the Burned-Out Remains, then the Nailed Plank.
+--
+-- 1.2.0 (2026-12-20), in-game request 113 ("optimal sleeping bag route", Summon): the Horde route
+-- is the one he rides. Hearth set at Camp Taurajo before Westfall; jump off the Grom'gol zeppelin
+-- into the sea and swim to Westfall; hearth back, fly to Thunder Bluff and take the skycutter
+-- from the plateau north of it to Zephras Isle, set the hearth at Valanaar, skycutter back;
+-- after Stonetalon hearth to Valanaar, take the skycutter to Dalaran and jump off over the sea
+-- south of Hillsbrad; Tarren Mill (flight path, hearth), ride east to Hammerfall (flight path),
+-- south through the Wetlands and Dun Algaz, swim east along the foot of the dam and climb onto
+-- it at its east end; hearth to Tarren Mill and ride to the wall. Each hearth step is skipped
+-- while the hearthstone is cooling down (RestedXP's .cooldown item,6948,>0, as its own Forever
+-- guides use it) and the long way round follows, skipped in turn once you are where the
+-- hearthstone would have put you (.zoneskip). Sources: Questie's Forever database for the
+-- innkeepers, flight masters and dockmasters (Byula, Tal, Donaal Downbreeze, both Zephras
+-- dockmasters, Zarise, Shay) and Mountaineer Barn's walk along the dam; the airships' routes
+-- from the game's TaxiPathNode (wago.tools, build 1.60.1.70938: the Org-Grom'gol zeppelin comes
+-- in over the sea west of Grom'gol, the Zephras-Dalaran skycutter crosses Hillsbrad at x 44-45);
+-- the Thunder Bluff lift and the Mulgore dock from Craftman's Helper's transport table (GPL-3.0,
+-- data by Glyalith); the Zephras docks as RestedXP's Skyborne guide uses them. The swim along
+-- the dam and the Hillsbrad landing are estimates from that data, not walked.
 
 local SG = SecretGuides
 
@@ -27,7 +52,7 @@ SG.GUIDES.sleepingBag = [[
 #forever
 #group Secret Guides
 #name Cozy Sleeping Bag - 14
-#version 2
+#version 4
 #next The Stone Key (unsolved) - 20
 
 step
@@ -50,8 +75,12 @@ step << Horde
     >>Ride out of Camp Taurajo and south down the road to the burnt tower. Click the |cRXP_PICK_Burned-Out Remains|r in its rubble
     .accept 79007 >>Accept ... and that note you found
 step << Horde
+    .goto The Barrens,45.58,59.04
+    >>Ride back to Camp Taurajo and talk to |cRXP_FRIENDLY_Innkeeper Byula|r in the inn. You hearth back here from Westfall. |cRXP_WARN_Hearthstone already in the Barrens, Orgrimmar or Durotar? Click this step away|r
+    .home >>Set your Hearthstone to Camp Taurajo
+step << Horde
     .goto The Barrens,44.45,59.15
-    >>Ride back to Camp Taurajo and talk to |cRXP_FRIENDLY_Omusa Thunderhorn|r
+    >>Talk to |cRXP_FRIENDLY_Omusa Thunderhorn|r
     .fly Orgrimmar >>Fly to Orgrimmar
 step << Horde
     .goto Orgrimmar,48.97,92.84,30 >>Go down the tower and leave Orgrimmar by the front gate
@@ -59,19 +88,17 @@ step << Horde
     .goto Durotar,50.80,13.80,40 >>Ride north to the zeppelin tower and go up it
 step << Horde
     .goto Durotar,50.69,12.89
-    >>Wait on the platform by |cRXP_FRIENDLY_Snurk Bucksquick|r for the zeppelin to Grom'gol
+    >>Wait on the platform by |cRXP_FRIENDLY_Snurk Bucksquick|r for the zeppelin to Grom'gol. The Undercity's zeppelin to Grom'gol comes in the same way
     .zone Stranglethorn Vale >>Take the zeppelin to Stranglethorn Vale
 step << Horde
     #completewith next
-    .goto Stranglethorn Vale,30.51,29.10,40,0
-    .goto Stranglethorn Vale,27.09,31.27,40,0
-    .goto Stranglethorn Vale,22.90,31.17,60,0
+    .goto Stranglethorn Vale,22.50,30.50,40,0
     .goto Stranglethorn Vale,19.06,27.00,60,0
     .goto Stranglethorn Vale,16.33,23.46,60,0
     .goto Stranglethorn Vale,13.49,19.04,60,0
     .goto Westfall,41.08,98.55,60,0
     .goto Westfall,37.10,89.16,40,0
-    .goto Westfall,30.01,86.02,40 >>Go down the tower, swim west from Grom'gol into the Vile Reef, then north along the coast to the Westfall Lighthouse. |cRXP_WARN_Steer clear of the island|r
+    .goto Westfall,30.01,86.02,40 >>Jump off the zeppelin into the sea as soon as it flies in over Stranglethorn's coast, west of Grom'gol - water breaks the fall. Swim west through the Vile Reef, then north along the coast to the Westfall Lighthouse. |cRXP_WARN_Steer clear of the island|r
 step << Horde
     #completewith next
     .goto Westfall,31.00,75.00,30,0
@@ -83,7 +110,13 @@ step << Horde
     .turnin 79007 >>Turn in ... and that note you found
     .accept 79192 >>Accept Stepping Stones
 step << Horde
+    .hs >>Hearth to Camp Taurajo
+    .cooldown item,6948,>0
+step << Horde
     #completewith next
+    .zoneskip The Barrens
+    .zoneskip Orgrimmar
+    .zoneskip Durotar
     .goto Westfall,32.00,64.00,30,0
     .goto Westfall,31.00,75.00,30,0
     .goto Westfall,30.01,86.02,40,0
@@ -94,16 +127,65 @@ step << Horde
     .goto Stranglethorn Vale,19.06,27.00,60,0
     .goto Stranglethorn Vale,22.90,31.17,60,0
     .goto Stranglethorn Vale,27.09,31.27,40,0
-    .goto Stranglethorn Vale,30.51,29.10,40 >>Go back down the beach past the lighthouse and swim east to Grom'gol. |cRXP_WARN_Hearthstone in Orgrimmar? Hearth and skip ahead to Doras|r
+    .goto Stranglethorn Vale,30.51,29.10,40 >>Hearthstone cooling down: go back down the beach past the lighthouse and swim east to Grom'gol
 step << Horde
+    .zoneskip The Barrens
+    .zoneskip Orgrimmar
     .goto Stranglethorn Vale,31.43,29.91
     >>Go up the zeppelin tower and wait by |cRXP_FRIENDLY_Nez'raz|r for the zeppelin to Durotar
     .zone Durotar >>Take the zeppelin to Durotar
 step << Horde
-    .goto Orgrimmar,48.97,92.84,30 >>Go down the tower and ride into Orgrimmar through the front gate
+    .zoneskip The Barrens
+    .goto Orgrimmar,48.97,92.84,30
+    .zone Orgrimmar >>Go down the tower and ride into Orgrimmar through the front gate
 step << Horde
+    .zoneskip Orgrimmar
+    .zoneskip Durotar
+    .zoneskip Thunder Bluff
+    .zoneskip Mulgore
+    .goto The Barrens,44.45,59.15
+    >>Talk to |cRXP_FRIENDLY_Omusa Thunderhorn|r in Camp Taurajo
+    .fly Thunder Bluff >>Fly to Thunder Bluff
+step << Horde
+    .zoneskip The Barrens
+    .zoneskip Thunder Bluff
+    .zoneskip Mulgore
     .goto Orgrimmar,45.12,63.89
     >>Talk to |cRXP_FRIENDLY_Doras|r on the tower in the Valley of Strength
+    .fly Thunder Bluff >>Fly to Thunder Bluff
+step << Horde
+    #completewith next
+    .goto Thunder Bluff,51.30,31.30,15,0
+    .goto Mulgore,39.50,29.40,20,0
+    .goto Mulgore,34.30,25.80,15 >>Take the lift on Thunder Bluff's north side down to Mulgore and walk north-west up to the skycutter dock on the plateau
+step << Horde
+    .goto Mulgore,34.30,25.80
+    >>Wait on the dock for the skycutter to Zephras Isle
+    .zone Zephras Isle >>Take the skycutter to Zephras Isle
+step << Horde
+    #completewith next
+    .goto Zephras Isle,58.06,80.41,15,0
+    .goto Zephras Isle,60.60,73.16,15 >>Walk north from the Windshapers' dock into Valanaar, to the inn
+step << Horde
+    .goto Zephras Isle,62.19,72.61
+    >>Talk to |cRXP_FRIENDLY_Donaal Downbreeze|r, the innkeeper. You hearth back here from Stonetalon
+    .home >>Set your Hearthstone to Valanaar
+step << Horde
+    #completewith next
+    .goto Zephras Isle,60.60,73.16,15,0
+    .goto Zephras Isle,58.06,80.41,10 >>Walk back to the Windshapers' dock
+step << Horde
+    .goto Zephras Isle,58.06,80.41
+    >>Wait by the |cRXP_FRIENDLY_Windshapers Dockmaster|r for the skycutter to Mulgore
+    .zone Mulgore >>Take the skycutter back to Mulgore
+step << Horde
+    #completewith next
+    .goto Mulgore,34.30,25.80,15,0
+    .goto Mulgore,39.50,29.40,20,0
+    .goto Thunder Bluff,51.30,31.30,15 >>Walk down from the dock to the lift and ride it up into Thunder Bluff
+step << Horde
+    .goto Thunder Bluff,47.00,49.83
+    >>Talk to |cRXP_FRIENDLY_Tal|r on the central rise
     .fly Sun Rock Retreat >>Fly to Sun Rock Retreat. |cRXP_WARN_Not discovered yet? Fly to the Crossroads and click this step away|r
 step << Horde
     .goto The Barrens,35.19,27.79,40,0
@@ -119,7 +201,7 @@ step << Horde
     .fp Sun Rock Retreat >>Get the Sun Rock Retreat flight path
 step << Alliance
     #completewith AlexstonRemainsA
-    .goto Stormwind City,70.95,72.51
+    .goto Stormwind City,71.29,72.23
     >>Talk to |cRXP_FRIENDLY_Dungar Longdrink|r, the gryphon master by the Trade District gate
     .fly Sentinel Hill >>Fly to Sentinel Hill
     .zoneskip Stormwind City,1
@@ -196,41 +278,76 @@ step
     .turnin 79980 >>Turn in Scramble
     .accept 79974 >>Accept Wet Job
 step << Horde
+    .hs >>Hearth to Valanaar
+    .cooldown item,6948,>0
+step << Horde
+    .zoneskip Zephras Isle
     .goto Stonetalon Mountains,40.79,52.61,15,0
     .goto Stonetalon Mountains,50.29,52.94,25,0
     .goto Stonetalon Mountains,49.96,61.04,20,0
     .goto Stonetalon Mountains,45.12,59.84
-    >>Go back down the dirt path to Sun Rock Retreat and talk to |cRXP_FRIENDLY_Tharm|r. |cRXP_WARN_Hearthstone in Orgrimmar? Hearth and skip ahead to the front gate|r
-    .fly Orgrimmar >>Fly to Orgrimmar
-step << Horde
-    .goto Orgrimmar,48.97,92.84,30 >>Go down the tower and leave Orgrimmar by the front gate
-step << Horde
-    .goto Durotar,50.80,13.80,40 >>Ride north to the zeppelin tower and go up it
-step << Horde
-    .goto Durotar,50.82,13.54
-    >>Wait on the platform by |cRXP_FRIENDLY_Frezza|r for the zeppelin to Tirisfal Glades
-    .zone Tirisfal Glades >>Take the zeppelin to Tirisfal Glades
+    >>Hearthstone cooling down: go back down the dirt path to Sun Rock Retreat and talk to |cRXP_FRIENDLY_Tharm|r
+    .fly Thunder Bluff >>Fly to Thunder Bluff
 step << Horde
     #completewith next
-    .goto Tirisfal Glades,61.34,59.17,8,0
-    .goto Tirisfal Glades,61.38,58.71,8,0
-    .goto Tirisfal Glades,61.13,58.84,8,0
-    .goto Tirisfal Glades,61.27,59.22,8,0
-    .goto Tirisfal Glades,61.51,59.01,10,0
-    .goto Tirisfal Glades,60.96,58.63,12,0
-    .goto Tirisfal Glades,61.80,65.06,20 >>Go down the zeppelin tower and ride south to the Undercity entrance in the ruins of Lordaeron
+    .zoneskip Zephras Isle
+    .goto Thunder Bluff,51.30,31.30,15,0
+    .goto Mulgore,39.50,29.40,20,0
+    .goto Mulgore,34.30,25.80,15 >>Take the lift on Thunder Bluff's north side down to Mulgore and walk up to the skycutter dock
+step << Horde
+    .zoneskip Zephras Isle
+    .goto Mulgore,34.30,25.80
+    .zone Zephras Isle >>Take the skycutter to Zephras Isle
 step << Horde
     #completewith next
-    .goto Undercity,66.09,20.06,35,0
-    .goto Undercity,64.37,23.94,35,0
-    .goto Undercity,65.93,26.71,10,0
-    .goto Undercity,65.89,34.03,10,0
-    .goto Undercity,64.22,39.77,10,0
-    .goto Undercity,65.53,43.62,15 >>Walk through the throne room and take the lift down into the Undercity
+    .goto Zephras Isle,62.19,72.61,15,0
+    .goto Zephras Isle,65.44,80.46,15,0
+    .goto Zephras Isle,65.70,83.24,8 >>Walk south-east from the inn (or east from the Windshapers' dock) to the High Order's dock
 step << Horde
-    .goto Undercity,63.25,48.56
-    >>Talk to |cRXP_FRIENDLY_Michael Garrett|r, the bat handler just outside the lift
-    .fly Hammerfall >>Fly to Hammerfall. |cRXP_WARN_Not discovered yet? Fly to Tarren Mill, ride east through Thoradin's Wall and along the north of the Arathi Highlands to Hammerfall (Refuge Pointe and Dabyrie's Farmstead are Alliance), then click this step away|r
+    .goto Zephras Isle,65.70,83.24
+    >>Wait by the |cRXP_FRIENDLY_High Order Dockmaster|r for the skycutter to Dalaran
+    .zone Hillsbrad Foothills >>Take the skycutter towards Dalaran
+step << Horde
+    #completewith next
+    .goto Hillsbrad Foothills,44.70,71.00,40,0
+    .goto Hillsbrad Foothills,41.80,62.00,30,0
+    .goto Hillsbrad Foothills,42.50,52.00,30,0
+    .goto Hillsbrad Foothills,47.00,43.00,30,0
+    .goto Hillsbrad Foothills,52.00,36.00,30,0
+    .goto Hillsbrad Foothills,55.50,29.50,30,0
+    .goto Hillsbrad Foothills,57.03,24.04,20,0
+    .goto Hillsbrad Foothills,57.78,20.20,20 >>Jump off the skycutter while it is still over the open sea south of Hillsbrad, as soon as the zone turns to Hillsbrad Foothills. |cRXP_WARN_Not over land - it flies far too high and the fall kills. The beach is Torn Fin murloc country and Southshore, just east, is Alliance|r. Swim ashore west of Southshore's pier and ride north over the hills to Tarren Mill
+step << Horde
+    .goto Hillsbrad Foothills,60.14,18.62
+    >>Talk to |cRXP_FRIENDLY_Zarise|r, the bat handler
+    .fp Tarren Mill >>Get the Tarren Mill flight path
+step << Horde
+    .goto Hillsbrad Foothills,62.78,19.03
+    >>Talk to |cRXP_FRIENDLY_Innkeeper Shay|r. You hearth back here from Loch Modan
+    .home >>Set your Hearthstone to Tarren Mill
+step << Horde
+    #completewith next
+    .goto Hillsbrad Foothills,57.78,20.20,20,0
+    .goto Hillsbrad Foothills,57.03,24.04,20,0
+    .goto Hillsbrad Foothills,61.67,33.45,25,0
+    .goto Hillsbrad Foothills,67.61,32.13,25,0
+    .goto Hillsbrad Foothills,70.93,35.93,25,0
+    .goto Hillsbrad Foothills,74.33,37.57,25,0
+    .goto Hillsbrad Foothills,77.72,43.82,25,0
+    .goto Hillsbrad Foothills,81.00,56.10,20,0
+    .goto Arathi Highlands,20.90,30.60,20,0
+    .goto Arathi Highlands,25.60,29.78,30,0
+    .goto Arathi Highlands,33.09,33.14,30,0
+    .goto Arathi Highlands,41.56,31.78,30,0
+    .goto Arathi Highlands,48.15,41.48,30,0
+    .goto Arathi Highlands,56.12,41.86,30,0
+    .goto Arathi Highlands,67.18,43.84,30,0
+    .goto Arathi Highlands,72.16,40.73,30,0
+    .goto Arathi Highlands,73.44,35.58,20 >>Ride south out of Tarren Mill and east along the road, through the gate in Thoradin's Wall and on east across the Arathi Highlands to Hammerfall. |cRXP_WARN_Keep north of Refuge Pointe and its Alliance guards|r
+step << Horde
+    .goto Arathi Highlands,73.02,32.70
+    >>Talk to |cRXP_FRIENDLY_Urda|r
+    .fp Hammerfall >>Get the Hammerfall flight path
 step << Horde
     #completewith next
     .goto Arathi Highlands,69.08,33.00,30,0
@@ -260,8 +377,22 @@ step << Horde
     .goto Loch Modan,30.00,13.00,25,0
     .goto Loch Modan,34.00,15.50,25,0
     .goto Loch Modan,38.00,12.50,20,0
-    .goto Loch Modan,41.01,12.60,15 >>Go through the Dun Algaz pass into Loch Modan, turn east at once and ride past the kobold camp outside Silver Stream Mine to the west end of the Stonewrought Dam
+    .goto Loch Modan,41.50,16.50,15,0
+    .goto Loch Modan,46.00,17.00,20,0
+    .goto Loch Modan,51.00,16.50,20,0
+    .goto Loch Modan,55.50,15.50,15 >>Go through the Dun Algaz pass into Loch Modan, turn east at once and ride past the kobold camp outside Silver Stream Mine to the loch. Swim east along the foot of the Stonewrought Dam to its east end
     >>|cRXP_WARN_Horde: the Algaz Gate, Dun Algaz, Algaz Station, Thelsamar and the dam have level 30 Alliance guards. Mountaineer Dokkin walks the pass, Rockgar stands at its Loch Modan end|r << Horde
+step << Horde
+    #completewith next
+    .goto Loch Modan,55.26,13.89,8,0
+    .goto Loch Modan,54.64,12.63,6,0
+    .goto Loch Modan,53.92,11.60,6,0
+    .goto Loch Modan,53.20,10.56,6,0
+    .goto Loch Modan,52.30,11.50,6,0
+    .goto Loch Modan,51.40,12.45,6,0
+    .goto Loch Modan,50.50,13.39,6,0
+    .goto Loch Modan,49.73,13.84,4 >>Climb out at the dam's east end, go up onto it and walk west along the top to the carved dwarf heads on the Wetlands side
+    >>|cRXP_WARN_Mountaineer Barn walks the dam's whole length, Angst and Morlic stand on it further west. Wait for Barn to walk away west before you go up|r
 step << Alliance
     #completewith AuberdinePier
     .fly Auberdine >>Fly to Auberdine - from Stonetalon Peak, north up the road past Mirkfallon Lake. |cRXP_WARN_Hearthstone in the Eastern Kingdoms? Hearth and skip ahead to Menethil Harbor|r
@@ -281,13 +412,12 @@ step << Alliance
     .goto Loch Modan,34.00,15.50,25,0
     .goto Loch Modan,38.00,12.50,20,0
     .goto Loch Modan,41.01,12.60,15 >>Ride north out of Thelsamar towards Algaz Station, then east past the kobold camp outside Silver Stream Mine to the west end of the Stonewrought Dam
-step
+step << Alliance
     #completewith next
     .goto Loch Modan,42.86,10.36,10,0
     .goto Loch Modan,44.80,12.80,8,0
     .goto Loch Modan,47.20,14.30,6,0
     .goto Loch Modan,49.42,12.85,4 >>Climb onto the dam at its west end and walk east along the top to the carved dwarf heads on the Wetlands side
-    >>|cRXP_WARN_Mountaineer Haggis stands by the ramp, Morlic and Angst stand on the dam and Barn walks its whole length. Wait for Barn to pass|r << Horde
 step
     .goto Loch Modan,49.42,12.85
     >>Walk along the top of the dam and drop carefully onto the easternmost carved dwarf head, facing the Wetlands. |cRXP_WARN_Miss it and you fall into the Wetlands|r
@@ -295,7 +425,11 @@ step
     .turnin 79974 >>Turn in Wet Job
     .accept 79975 >>Accept Eagle's Fist
 step << Horde
+    .hs >>Hearth to Tarren Mill
+    .cooldown item,6948,>0
+step << Horde
     #completewith next
+    .zoneskip Hillsbrad Foothills
     .goto Loch Modan,47.20,14.30,6,0
     .goto Loch Modan,42.86,10.36,10,0
     .goto Loch Modan,41.01,12.60,15,0
@@ -303,9 +437,10 @@ step << Horde
     .goto Loch Modan,34.00,15.50,25,0
     .goto Loch Modan,30.00,13.00,25,0
     .goto Loch Modan,25.52,8.59,15,0
-    .zone Wetlands >>Get back onto the dam, leave it at the west end and ride back through Dun Algaz into the Wetlands. Fell into the Wetlands instead? Follow the next arrow from where you landed
+    .zone Wetlands >>Hearthstone cooling down: get back onto the dam, leave it at the west end and ride back through Dun Algaz into the Wetlands. Fell into the Wetlands instead? Follow the next arrow from where you landed
 step << Horde
     #completewith next
+    .zoneskip Hillsbrad Foothills
     .goto Wetlands,54.75,83.45,20,0
     .goto Wetlands,50.55,82.50,20,0
     .goto Wetlands,50.17,77.39,20,0
@@ -318,6 +453,7 @@ step << Horde
     .goto Wetlands,51.06,8.07,20,0
     .goto Arathi Highlands,44.16,84.98,20 >>Ride north up the Wetlands road and over the Thandol Span into the Arathi Highlands
 step << Horde
+    .zoneskip Hillsbrad Foothills
     .goto Arathi Highlands,46.64,72.45,30,0
     .goto Arathi Highlands,48.35,68.03,30,0
     .goto Arathi Highlands,50.82,63.42,30,0

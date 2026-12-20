@@ -11,7 +11,7 @@
 local _, NS = ...
 SecretGuides = SecretGuides or {}
 local SG = SecretGuides
-SG.VERSION = "1.1.0"
+SG.VERSION = "1.2.0"
 
 SG.SLEEPING_BAG = 211527          -- Cozy Sleeping Bag (item)
 SG.CHAIN = { 79007, 79008, 79192, 79980, 79974, 79975, 79976 }   -- its seven quests
